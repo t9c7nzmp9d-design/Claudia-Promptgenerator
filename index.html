@@ -378,17 +378,18 @@
   .generate-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--accent-glow); }
   .generate-btn:active { transform: translateY(0); }
 
-  .ghost-btn {
-    font: 600 13px var(--font-sans);
-    color: var(--text-dim);
+  .topbar { display: flex; justify-content: flex-end; margin: -16px 0 8px; }
+  .reset-btn {
+    font: 500 12.5px var(--font-sans);
+    color: var(--text-muted);
     background: transparent;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 5px 12px;
     cursor: pointer;
     transition: border-color .2s, color .2s;
   }
-  .ghost-btn:hover { border-color: var(--accent); color: var(--text); }
+  .reset-btn:hover, .reset-btn:focus-visible { color: var(--text); border-color: var(--border); outline: none; }
 
   /* ── Output ── */
   .output-section { display: none; margin-top: 24px; }
@@ -478,13 +479,16 @@
     .field-grid, .module-options { grid-template-columns: 1fr; }
     .module-options { padding: 0 16px 14px; }
     .module-head { padding: 14px 16px; }
-    .actions { flex-direction: column; }
-    .ghost-btn { padding: 12px; }
+    .topbar { margin-top: -8px; }
   }
 </style>
 </head>
 <body>
 <div class="container">
+
+  <div class="topbar">
+    <button class="reset-btn" type="button" id="resetBtn" title="Alle Eingaben auf die Standardwerte zurücksetzen">↺ Zurücksetzen</button>
+  </div>
 
   <header class="header">
     <div class="tag">Werkzeugkasten</div>
@@ -729,7 +733,6 @@
 
   <div class="actions">
     <button class="generate-btn" type="button" id="generateBtn">⚡ Prompt generieren</button>
-    <button class="ghost-btn" type="button" id="resetBtn">Zurücksetzen</button>
   </div>
 
   <div class="output-section" id="outputSection">
@@ -1210,6 +1213,7 @@ function loadState() {
 }
 
 function resetAll() {
+  if (!confirm('Alle Eingaben auf die Standardwerte zurücksetzen?')) return;
   try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   location.reload();
 }
